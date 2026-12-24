@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Overview{% endblock %}
+{% block content %}
+<h1>Your student body, at a glance</h1>
+{% if total %}
+<section class="stats">
+  <div><b>{{ total }}</b>Students enrolled</div>
+  <div><b>{{ total_courses }}</b>Courses</div>
+  <div><b>{{ '%.1f' % average }}</b>Average age</div>
+</section>
+<h2>Most popular courses</h2>
+{% for name, count in courses %}
+<div class="bar"><p><span>{{ name }}</span><b>{{ count }}</b></p><i style="width: {{ (count / courses[0][1] * 100) | round }}%"></i></div>
+{% endfor %}
+{% else %}
+<p>No students yet. <a href="{{ url_for('web.student_form') }}">Add your first student</a>.</p>
+{% endif %}
+{% endblock %}

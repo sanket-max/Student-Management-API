@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit student' if editing else 'Add student' }}{% endblock %}
+{% block content %}
+<h1>{{ 'Edit student' if editing else 'Add a student' }}</h1>
+{% if error %}<p class="notice error" role="alert">{{ error }}</p>{% endif %}
+<form class="card record" method="post">
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  <label>Full name<input name="name" value="{{ data.name }}" maxlength="100" required></label>
+  <label>Email<input type="email" name="email" value="{{ data.email }}" maxlength="120" required></label>
+  <label>Phone<input type="tel" name="phone" value="{{ data.phone }}" maxlength="20" required></label>
+  <label>Age<input type="number" name="age" value="{{ data.age }}" min="1" max="100" required></label>
+  <label>Course<input name="course" value="{{ data.course }}" maxlength="100" required></label>
+  <div class="actions">
+    <button class="primary">{{ 'Save changes' if editing else 'Add student' }}</button>
+    <a class="button" href="{{ url_for('web.students') }}">Cancel</a>
+  </div>
+</form>
+{% endblock %}
